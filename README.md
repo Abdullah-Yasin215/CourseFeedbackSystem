@@ -1,73 +1,91 @@
-# Course Feedback Management System
+# Course Feedback System
 
-## Project Overview
-This project is an **ASP.NET Core + ABP Framework (ASP.NET Boilerplate)** application with an **Angular** frontend.
-It manages Courses and Feedback sessions, allows file uploads, and includes a dashboard.
+A robust, full-stack web application designed to manage and analyze student feedback for educational courses. This system leverages the **ABP Framework** with **ASP.NET Core** for the backend and **Angular** for the frontend, ensuring a scalable and modern architecture.
 
-**Features:**
-- **Courses**: Manage courses (Create, Edit, Delete, Soft Delete).
-- **Feedbacks**: Submit feedback with rating (1-5), comment, and attachment.
-- **Tenant Setting**: `App.Feedback.MaxFeedbackPerCourse` limits feedback count per course.
-- **Roles & Permissions**: `Pages.Courses`, `Pages.Feedbacks`.
-- **Background Job**: Daily check for courses with no feedback in 10 days (Logs to file).
-- **Dashboard**: Shows total feedback count and top 5 courses.
+## Features
 
-## Architecture
-- **Backend**: ASP.NET Core 9.0 (ABP Boilerplate module-zero template).
-- **Frontend**: Angular 19 + PrimeNG 19.
-- **Database**: Entity Framework Core (SQL Server default).
-- **Jobs**: BackgroundWorker (configurable with Hangfire).
+*   **Interactive Dashboard**: Visualize real-time statistics including "Most Active Course", average ratings, and feedback trends.
+*   **Feedback Management**:
+    *   Submit feedback with 5-star ratings and rich text comments.
+    *   File upload support for supplementary attachments.
+    *   Edit/Delete capabilities based on user permissions.
+*   **Course Administration**: Manage course listings (Active/Inactive states).
+*   **Background Processing**: Automated background workers (using Hangfire/Quartz) to identify and flag courses that haven't received feedback in the last 10 days.
+*   **Role-Based Security**: Secure access control for Admin and Default users.
+*   **Containerized Deployment**: Fully Dockerized environment for consistent deployment across platforms.
 
 ## Setup Instructions
 
-### 1. Database Setup
-The solution requires database migrations for the new entities (Course, Feedback).
+### Prerequisites
+*   [Docker Desktop](https://www.docker.com/products/docker-desktop) (for Docker setup)
+*   **OR**
+*   [.NET 9.0 SDK](https://dotnet.microsoft.com/download)
+*   [Node.js (v20+)](https://nodejs.org/)
+*   [SQL Server](https://www.microsoft.com/sql-server/)
 
-1. Open **Package Manager Console** in Visual Studio.
-2. Select **Default project**: `CourseFeedbackSystem.EntityFrameworkCore`.
-3. Run:
-   ```powershell
-   Add-Migration Added_Course_Feedback
-   Update-Database
-   ```
-   *Alternatively use CLI:*
-   ```bash
-   cd aspnet-core/src/CourseFeedbackSystem.EntityFrameworkCore
-   dotnet ef migrations add Added_Course_Feedback
-   dotnet ef database update
-   ```
+### Option 1: Run with Docker (Fastest)
 
-### 2. Backend Usage
-1. Open `CourseFeedbackSystem.sln`.
-2. Set `CourseFeedbackSystem.Web.Host` as Startup Project.
-3. Run the application.
-4. Swagger API will be available at `http://localhost:21021/swagger`.
+1.  Navigate to the project root directory.
+2.  Run the application using Docker Compose:
+    ```bash
+    docker-compose up --build -d
+    ```
+3.  Access the application:
+    *   **Frontend**: [http://localhost:4200](http://localhost:4200)
+    *   **API / Swagger**: [http://localhost:8080/swagger](http://localhost:8080/swagger)
 
-### 3. Frontend Usage
-1. Navigate to `angular` folder.
-2. Install dependencies (already done): `npm install`.
-3. Run:
-   ```bash
-   npm start
-   ```
-4. Application runs at `http://localhost:4200`.
+### Option 2: Local Development
 
-### 4. Permissions
-Login as Admin (`admin` / `123qwe` usually).
-Go to **Roles** or **Users** and grant:
-- `Courses` permission.
-- `Feedbacks` permission.
+**Backend:**
+1.  Navigate to `aspnet-core/src/CourseFeedbackSystem.Web.Host`.
+2.  Update `appsettings.json` with your SQL Server connection string.
+3.  Run the backend:
+    ```bash
+    dotnet run
+    ```
 
-### 5. Settings
-The Max Feedback limit is a Tenant Setting.
-You can configure it in the Database (`AbpSettings` table) or add a UI for it.
-Default is `10`.
+**Frontend:**
+1.  Navigate to `angular`.
+2.  Install dependencies:
+    ```bash
+    yarn install
+    ```
+3.  Start the server:
+    ```bash
+    ng serve
+    ```
 
-## Notes
-- **Namespace Fix**: The project was renamed from `Course-Feedback-Management-System` to `CourseFeedbackSystem` to comply with C# standards.
-- **File Upload**: Files are stored in `wwwroot/uploads` in the Host project.
+## Sample Credentials
 
-## AI Implementation Details
-- Used `PeriodicBackgroundWorkerBase` for the daily job as per ABP best practices.
-- Implemented `UploadController` for handling file uploads.
-- Used `PrimengTableHelper` for grid management in Angular.
+Use the following default credentials to log in. **Please change the password after your first login.**
+
+| Role | Username | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin` | `123qwe` |
+
+## Summary of AI Usage
+
+This project was accelerated using **Antigravity**, an advanced AI coding agent by Google DeepMind. Key contributions include:
+
+1.  **Code Generation**:
+    *   Generated the comprehensive Backend architecture (Entities, DTOs, AppServices) for `Course` and `Feedback` domains.
+    *   Created the Frontend Angular components, including the dynamic `feedbacks.component` and the visualized `home.component` (Dashboard).
+2.  **Infrastructure & DevOps**:
+    *   Authored the `Dockerfile` configurations for both .NET and Angular applications.
+    *   Orchestrated the solution with `docker-compose.yml`, including health checks and dependency management.
+3.  **Debugging & Optimization**:
+    *   Resolved localized build errors and file locking issues in the .NET environment.
+    *   Fixed frontend build scripts and path configurations.
+4.  **Feature Logic**:
+    *   Implemented the **Background Worker** logic to track feedback frequency.
+    *   Designed the permissions structure for secure resource access.
+
+## Screenshots
+
+> *Add your screenshots here*
+
+![Dashboard Mockup](path/to/dashboard.png)
+*(The dashboard showing course statistics and highlights)*
+
+![Feedback Form](path/to/feedback-form.png)
+*(The modal for submitting new course feedback)*
