@@ -1,6 +1,6 @@
 # Course Feedback System
 
-A robust, full-stack web application designed to manage and analyze student feedback for educational courses. This system leverages the **ABP Framework** with **ASP.NET Core** for the backend and **Angular** for the frontend, ensuring a scalable and modern architecture.
+A full-stack application for collecting and reviewing course feedback. Students can submit ratings and comments. Administrators can manage courses and review feedback trends. The application uses Angular, ASP.NET Core and ABP, with Docker Compose for local setup.
 
 ## Features
 
@@ -80,12 +80,3 @@ This project was accelerated using **Antigravity**, an advanced AI coding agent 
     *   Implemented the **Background Worker** logic to track feedback frequency.
     *   Designed the permissions structure for secure resource access.
 
-## Screenshots
-
-> *Add your screenshots here*
-
-![Dashboard Mockup](path/to/dashboard.png)
-*(The dashboard showing course statistics and highlights)*
-
-![Feedback Form](path/to/feedback-form.png)
-*(The modal for submitting new course feedback)*
